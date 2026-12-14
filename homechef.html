@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeChef Meal Planner | Urban Tiffin Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="homechef.css">
+</head>
+<body>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle navigation">☰</button>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <p class="sidebar-eyebrow">HomeChef Panel</p>
+            <h2>Urban Tiffin Hub</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="HomeChef Navigation">
+            <button type="button" class="nav-item active" data-target="mealSection" id="mealNavBtn">
+                <span class="nav-icon" aria-hidden="true">🍽️</span>
+                <span>Meal Chart</span>
+            </button>
+            <button type="button" class="nav-item" data-target="ordersSection" id="ordersNavBtn">
+                <span class="nav-icon" aria-hidden="true">📦</span>
+                <span>Orders</span>
+            </button>
+        </nav>
+
+        <button id="logoutBtn" class="btn btn-danger sidebar-logout-btn" type="button">Logout</button>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Urban Tiffin Hub</p>
+                <h1>HomeChef Dashboard</h1>
+                <p class="subtitle" id="sectionSubtitle">Plan breakfast, lunch, and dinner for the full week and publish festival specials.</p>
+            </div>
+        </header>
+
+        <section id="mealSection" class="content-panel is-active">
+            <div class="page-wrap">
+                <section class="card card-slide-up">
+                    <div class="section-head">
+                        <h2>Weekly Meal Chart</h2>
+                        <p>Fill all meals before saving.</p>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="planner-table" aria-label="Weekly Meal Table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Breakfast</th>
+                                    <th>Lunch</th>
+                                    <th>Dinner</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weeklyTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="section-head" style="margin-top: 16px;">
+                        <h2>Daily Delivery Timings</h2>
+                        <p>Set delivery time slots for breakfast, lunch, and dinner.</p>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="planner-table" aria-label="Daily Delivery Timings Table">
+                            <thead>
+                                <tr>
+                                    <th>Day</th>
+                                    <th>Breakfast Time</th>
+                                    <th>Lunch Time</th>
+                                    <th>Dinner Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deliveryTimingTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="action-row">
+                        <button id="saveMealPlanBtn" type="button" class="btn btn-primary">Save</button>
+                        <button id="updateMealPlanBtn" type="button" class="btn btn-secondary">Update</button>
+                        <button id="deleteMealPlanBtn" type="button" class="btn btn-danger">Delete Saved Plan</button>
+                    </div>
+                    <div id="saveSpinner" class="spinner-wrap hidden" aria-live="polite">
+                        <span class="spinner" aria-hidden="true"></span>
+                        <span>Saving data...</span>
+                    </div>
+                </section>
+
+                <section class="card card-slide-up">
+                    <div class="section-head">
+                        <h2>Saved Weekly Meal Table</h2>
+                        <p id="savedPlanMeta">No saved data yet.</p>
+                    </div>
+                    <div id="savedWeeklyCards" class="saved-cards" aria-label="Saved Weekly Meals"></div>
+                    <div id="savedEmptyState" class="saved-empty">
+                        Save your weekly meal chart to display data cards here.
+                    </div>
+                </section>
+
+                <section class="card festival-section card-slide-up" id="festivalSection">
+                    <div class="section-head">
+                        <h2>Festival Special Meals</h2>
+                        <p>Add festive menu items customers can view.</p>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="planner-table" aria-label="Festival Special Meals">
+                            <thead>
+                                <tr>
+                                    <th>Festival Name</th>
+                                    <th>Special and Tasty Food</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="festivalTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="action-row">
+                        <button id="addFestivalRowBtn" type="button" class="btn btn-tertiary">Add Festival</button>
+                    </div>
+                </section>
+
+                <section class="card card-slide-up">
+                    <div class="section-head">
+                        <h2>Monthly Subscription Fees</h2>
+                        <p>Set your hero image and monthly pricing customers will see for the standard plan.</p>
+                    </div>
+                    <div class="fee-grid">
+                        <label class="fee-field" for="chefHeroImage">
+                            <span>Hero Image Upload</span>
+                            <input type="file" id="chefHeroImage" accept="image/*">
+                            <small id="chefImageHint" class="field-hint">Upload from your device. Image will be stored locally in your browser.</small>
+                        </label>
+                        <label class="fee-field" for="standardFee">
+                            <span>Standard Monthly Fee (Rs.)</span>
+                            <input type="number" id="standardFee" min="1" step="1" placeholder="Eg. 4699">
+                        </label>
+                    </div>
+                    <div class="hero-preview-wrap">
+                        <p class="hero-preview-label">Card Preview Image</p>
+                        <img id="chefHeroPreview" src="images/Kitchenimage2.jpeg" alt="HomeChef hero preview">
+                    </div>
+                </section>
+
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="ordersSection" class="content-panel">
+            <div class="page-wrap">
+                <section class="card card-slide-up">
+                    <div class="section-head">
+                        <h2>Customer Orders</h2>
+                        <p>Manage incoming meal orders quickly.</p>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="planner-table" aria-label="HomeChef Orders Table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Meal Plan</th>
+                                    <th>Delivery Address</th>
+                                    <th>Payment Mode</th>
+                                    <th>Subscription Date</th>
+                                    <th>Expiry Date (30 Days)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr>
+                                    <td colspan="8" class="orders-empty">No orders available.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="action-row">
+                        <button id="viewAllOrdersBtn" type="button" class="btn btn-secondary">View All</button>
+                    </div>
+                </section>
+
+                <section class="card card-slide-up">
+                    <div class="section-head">
+                        <h2>Customer Feedback</h2>
+                        <p>Great moments and helpful suggestions from your subscribed customers will appear here.</p>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="planner-table" aria-label="Customer feedback table">
+                            <thead>
+                                <tr>
+                                    <th>Customer Name</th>
+                                    <th>Feedback</th>
+                                    <th>Status</th>
+                                    <th>Raised On</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintTableBody">
+                                <tr>
+                                    <td colspan="4" class="orders-empty">No complaints yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Hidden canvas for image compression -->
+    <canvas id="imageCompressionCanvas" style="display: none;"></canvas>
+
+    <script src="imageStorage.js"></script>
+    <script src="database.js"></script>
+    <script src="homechef.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+body{
+font-family: Arial, sans-serif;
+text-align: center;
+background: #f5f5f5;
+margin:0;
+padding:0;
+}
+
+body {
+    position: relative;
+    background: #f5f5f5;
+    overflow-x: hidden;
+}
+
+/* 💖 Pink shape */
+body::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: #ffc0cb;
+    border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+    z-index: -1;
+}
+
+/* 🤍 Cream shape */
+body::after {
+    content: "";
+    position: absolute;
+    top: 200px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: #eed195;
+    border-radius: 50% 60% 40% 70% / 60% 40% 70% 30%;
+    z-index: -1;
+}
+
+.welcome-title{
+font-family: 'Poppins',sans-serif;
+color: green;
+font-size: 45px;
+margin-top: 40px;
+font-weight: 700;
+letter-spacing: 1px;
+}
+
+.tagline{
+    font-size: 32px;
+    margin-top: 10px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+.black{
+    color: black;
+}
+
+.green{
+    color: green;
+}
+
+.waiting{
+    font-weight: normal;
+    color: black;
+}
+
+.order-now-btn{
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.order-now-btn:hover{
+    background: darkgreen;
+    transform: scale(1.05);
+}
+
+@keyframes zoomInOut {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.zoom-effect{
+  animation: zoomInOut 0.8s ease;
+}
+
+/* Register Section */
+
+.register-options{
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 80px;
+margin-top: 60px;
+}
+
+.register-card{
+transition:transform 0.4s ease;
+text-align: center;
+}
+
+/* Images */
+
+.register-card img{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:20px;
+}
+
+/* Buttons */
+
+.register-card button{
+position: relative;
+padding:12px 25px;
+background:green;
+color:white;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+margin-top:40px;
+z-index: 2;
+}
+
+.register-card button:hover{
+background:darkgreen;
+transform:scale(1.05);
+}
+
+/* Homechef Section */
+
+.homechef-image{
+position:relative;
+width:200px;
+height:200px;
+margin:auto;
+margin-bottom:-20px;
+}
+
+/* Pink semicircle */
+
+.homechef-image::before{
+content:"";
+position:absolute;
+top:-30px;
+left:50%;
+transform:translateX(-50%);
+width:260px;
+height:130px;
+background:pink;
+border-top-left-radius:150px;
+border-top-right-radius:150px;
+z-index:0;
+}
+
+.homechef-image img{
+position:relative;
+z-index:1;
+}
+
+/* Homechef text */
+
+.homechef-info{
+max-width:500px;
+margin:auto;
+}
+
+.homechef-info h1{
+color:#4CAF50;
+font-size:28px;
+margin-bottom:10px;
+}
+
+.homechef-info p{
+font-size:20px;
+color:black;
+line-height:1.6;
+}
+
+.customer-image{
+position:relative;
+width:200px;
+height:200px;
+margin:auto;
+}
+
+.customer-image img{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+position:relative;
+z-index:2;
+}
+
+.customer-image::after{
+content:"";
+position:absolute;
+bottom:-30px;
+left:50%;
+transform:translateX(-50%);
+width:260px;
+height:130px;
+background:#f2c078;
+border-bottom-left-radius:150px;
+border-bottom-right-radius:150px;
+z-index:1;
+}
+
+/* Customer text */
+
+.customer-info{
+max-width:500px;
+margin:auto;
+}
+
+.customer-info h1{
+color:#4CAF50;
+font-size:28px;
+margin-bottom:10px;
+}
+
+.customer-info p{
+font-size:20px;
+color:black;
+line-height:1.6;
+}
+
+/* Footer */
+
+.footer{
+background:#0d3817;
+color:white;
+padding:50px 60px;
+margin-top:80px;
+}
+
+.footer-container{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+}
+
+.footer-brand{
+width:35%;
+}
+
+.footer-brand h2{
+font-size:36px;
+margin-bottom:15px;
+}
+
+.footer-brand p{
+line-height:1.6;
+color:#dcdcdc;
+}
+
+.footer-links{
+width:20%;
+}
+
+.footer-links h3{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.footer-links ul{
+list-style:none;
+padding:0;
+}
+
+.footer-links li{
+margin-bottom:8px;
+color:#dcdcdc;
+}
+
+.footer-contact{
+width:20%;
+}
+
+.footer-contact h3{
+font-size:30px;
+margin-bottom:15px;
+}
+
+.footer-contact p{
+margin-bottom:10px;
+color:#dcdcdc;
+}
+
+/* Admin Login Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    text-align: center;
+    color: #1a4e1e;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.close {
+    color: #999;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.close:hover {
+    color: #1a4e1e;
+}
+
+.modal-content .form-group {
+    margin-bottom: 20px;
+}
+
+.modal-content .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.modal-content input {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #1a4e1e;
+    box-shadow: 0 0 8px rgba(26, 78, 30, 0.3);
+}
+
+.modal-content button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.modal-content button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(26, 78, 30, 0.4);
+}
+
+.modal-content .error {
+    color: #ff4757;
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+    padding: 10px;
+    background-color: #ffe0e0;
+    border-radius: 6px;
+}
+
+.modal-content .success {
+    color: #2ed573;
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+    padding: 10px;
+    background-color: #e0ffe0;
+    border-radius: 6px;
+}
+
+/* Enhance Prompt Section */
+.enhance-prompt-section {
+    margin: 40px auto;
+    max-width: 700px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.enhance-prompt-section h2 {
+    color: #1a4e1e;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.enhance-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.prompt-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#userPrompt {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+#userPrompt:focus {
+    outline: none;
+    border-color: #1a4e1e;
+}
+
+.enhance-btn {
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #1a4e1e 0%, #2e7d32 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: center;
+}
+
+.enhance-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 78, 30, 0.3);
+}
+
+.enhanced-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #1a4e1e;
+    text-align: left;
+}
+
+.enhanced-result h3 {
+    color: #1a4e1e;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+#enhancedText {
+    color: #333;
+    font-size: 15px;
+    line-height: 1.6;
+}

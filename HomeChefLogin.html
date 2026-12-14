@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeChef Login - Urban Tiffin Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo-text {
+            text-align: center;
+            color: #1a4e1e;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .chef-badge {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a4e1e;
+            box-shadow: 0 0 8px rgba(26, 78, 30, 0.3);
+        }
+
+        button[type="submit"] {
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26, 78, 30, 0.4);
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-text a {
+            color: #1a4e1e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #ff4757;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+            padding: 10px;
+            background-color: #ffe0e0;
+            border-radius: 6px;
+        }
+
+        .success {
+            color: #2ed573;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+            padding: 10px;
+            background-color: #e0ffe0;
+            border-radius: 6px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #1a4e1e;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo-text">Urban Tiffin Hub</h1>
+        <p class="tagline">HomeChef Login</p>
+        <div class="chef-badge">
+            <i class="fas fa-lock"></i> HomeChef Dashboard
+        </div>
+
+        <form id="chefLoginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email Address *</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password *</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <button type="submit">Login to Dashboard</button>
+            <div class="loading" id="loadingMessage">Verifying credentials...</div>
+            <div class="success" id="successMessage">Login successful! Redirecting...</div>
+            <div class="error" id="formError"></div>
+        </form>
+
+        <p class="signup-text">
+            Not registered yet? <a href="HomeChefRegister.html">Register here</a>
+        </p>
+    </div>
+
+    <script src="database.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+
+        async function logClientLoginToFirebase(payload) {
+            try {
+                await fetch(`${API_BASE}/auth/client-login-log`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (error) {
+                console.warn('Unable to capture homechef login in Firebase:', error.message);
+            }
+        }
+
+        async function tryApiLogin(email, password) {
+            const response = await fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.success || !result.user || !result.token) {
+                return null;
+            }
+
+            return result;
+        }
+
+        function decodeStoredPassword(value) {
+            if (!value) return '';
+            try {
+                return atob(value);
+            } catch (error) {
+                // Support legacy plain-text passwords stored without encoding.
+                return value;
+            }
+        }
+
+        // HomeChef Login Handler
+        document.getElementById('chefLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            clearErrors();
+
+            if (!email || !password) {
+                showError('formError', 'Please fill in all fields');
+                return;
+            }
+
+            document.getElementById('loadingMessage').style.display = 'block';
+
+            try {
+                const apiLogin = await tryApiLogin(email, password);
+                if (apiLogin && apiLogin.user.role === 'chef') {
+                    const apiUser = apiLogin.user;
+                    const chefProfile = apiLogin.chef || {};
+
+                    document.getElementById('loadingMessage').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+
+                    localStorage.setItem('authToken', apiLogin.token);
+                    localStorage.setItem('currentUser', JSON.stringify(apiUser));
+                    localStorage.setItem('currentChef', JSON.stringify({
+                        id: apiUser._id,
+                        name: apiUser.name,
+                        email: apiUser.email,
+                        phone: apiUser.phone,
+                        location: chefProfile.location || '',
+                        role: 'chef',
+                        loginTime: new Date().toISOString()
+                    }));
+
+                    sessionStorage.setItem('uthLoggedIn', 'true');
+                    sessionStorage.setItem('uthCurrentUser', apiUser.name);
+                    sessionStorage.setItem('role', 'homechef');
+
+                    setTimeout(() => {
+                        window.location.href = 'homechef.html';
+                    }, 700);
+                    return;
+                }
+            } catch (error) {
+                console.warn('API login unavailable, using legacy fallback.');
+            }
+
+            const chefs = getChefs();
+            const chef = chefs.find(c => c.email === email);
+
+            if (!chef) {
+                document.getElementById('loadingMessage').style.display = 'none';
+                showError('emailError', 'Email not found. Please register first.');
+                return;
+            }
+
+            const decodedPassword = decodeStoredPassword(chef.password);
+            if (decodedPassword !== password) {
+                document.getElementById('loadingMessage').style.display = 'none';
+                showError('passwordError', 'Incorrect password. Please try again.');
+                return;
+            }
+
+            document.getElementById('loadingMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+
+            localStorage.setItem('currentChef', JSON.stringify({
+                id: chef.id,
+                name: chef.name,
+                email: chef.email,
+                phone: chef.phone,
+                location: chef.location,
+                role: 'chef',
+                loginTime: new Date().toISOString()
+            }));
+
+            sessionStorage.setItem('uthLoggedIn', 'true');
+            sessionStorage.setItem('uthCurrentUser', chef.name);
+            sessionStorage.setItem('role', 'homechef');
+
+            logClientLoginToFirebase({
+                userId: chef.id,
+                email: chef.email,
+                name: chef.name,
+                role: 'chef',
+                loginMethod: 'legacy-localstorage',
+                source: 'homechef-login-page'
+            });
+
+            setTimeout(() => {
+                window.location.href = 'homechef.html';
+            }, 700);
+        });
+
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function clearErrors() {
+            const errors = document.querySelectorAll('.error');
+            errors.forEach(error => {
+                error.style.display = 'none';
+                error.textContent = '';
+            });
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('loadingMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

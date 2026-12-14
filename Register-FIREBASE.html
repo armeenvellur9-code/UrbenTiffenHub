@@ -1,0 +1,210 @@
+<!-- 
+  Firebase-integrated Register Page
+  Replace your current Register.html with this version
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Tiffin Hub - Register</title>
+  <link rel="stylesheet" href="Register.css">
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-box">
+      <h1>Register for Urban Tiffin Hub</h1>
+
+      <!-- Loading indicator -->
+      <div id="loadingIndicator" style="display: none; text-align: center; margin-bottom: 20px;">
+        <p>Creating your account...</p>
+      </div>
+
+      <!-- Error message -->
+      <div id="errorMessage" style="color: red; margin-bottom: 15px; display: none;"></div>
+
+      <!-- Success message -->
+      <div id="successMessage" style="color: green; margin-bottom: 15px; display: none;"></div>
+
+      <!-- Register form -->
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="displayName">Full Name:</label>
+          <input type="text" id="displayName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number:</label>
+          <input type="tel" id="phoneNumber" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" placeholder="Enter a strong password (min 6 characters)" required minlength="6">
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password:</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm your password" required minlength="6">
+        </div>
+
+        <div class="form-group">
+          <label for="role">Register As:</label>
+          <select id="role" required>
+            <option value="">-- Select an option --</option>
+            <option value="user">Regular Customer</option>
+            <option value="homechef">Home Chef</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="termsCheckbox" required>
+            I agree to the Terms of Service and Privacy Policy
+          </label>
+        </div>
+
+        <button type="submit" class="btn-register">Register</button>
+      </form>
+
+      <!-- Login link -->
+      <div class="login-link">
+        Already have an account? <a href="Login.html">Login here</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { 
+      registerUser, 
+      watchAuthState,
+      getUserProfile 
+    } from './firebaseServices.js';
+
+    // Check if already logged in
+    watchAuthState((user) => {
+      if (user) {
+        // User is already logged in, redirect to dashboard
+        window.location.href = 'welcome.html';
+      }
+    });
+
+    // Handle registration form submission
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const displayName = document.getElementById('displayName').value;
+      const email = document.getElementById('email').value;
+      const phoneNumber = document.getElementById('phoneNumber').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const role = document.getElementById('role').value;
+      const termsCheckbox = document.getElementById('termsCheckbox').checked;
+
+      const errorDiv = document.getElementById('errorMessage');
+      const successDiv = document.getElementById('successMessage');
+      const loadingDiv = document.getElementById('loadingIndicator');
+
+      // Clear previous messages
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+
+      // Validation
+      if (!displayName.trim()) {
+        showError('❌ Please enter your full name.');
+        return;
+      }
+
+      if (!email.trim()) {
+        showError('❌ Please enter a valid email.');
+        return;
+      }
+
+      if (!phoneNumber.trim() || phoneNumber.length < 10) {
+        showError('❌ Please enter a valid phone number (at least 10 digits).');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showError('❌ Passwords do not match. Please try again.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('❌ Password must be at least 6 characters long.');
+        return;
+      }
+
+      if (!role) {
+        showError('❌ Please select a role.');
+        return;
+      }
+
+      if (!termsCheckbox) {
+        showError('❌ You must agree to the Terms of Service and Privacy Policy.');
+        return;
+      }
+
+      try {
+        // Show loading
+        loadingDiv.style.display = 'block';
+
+        // Register user
+        const user = await registerUser(email, password, {
+          displayName,
+          phoneNumber,
+          role,
+          createdAt: new Date().toISOString()
+        });
+
+        console.log('Registration successful:', user.email);
+
+        // Show success message
+        loadingDiv.style.display = 'none';
+        successDiv.style.display = 'block';
+        successDiv.textContent = '✅ Registration successful! Redirecting to login...';
+
+        // Redirect to login or dashboard after 2 seconds
+        setTimeout(() => {
+          if (role === 'admin') {
+            window.location.href = 'AdminLogin.html';
+          } else if (role === 'homechef') {
+            window.location.href = 'HomeChefLogin.html';
+          } else {
+            window.location.href = 'Login.html';
+          }
+        }, 2000);
+
+      } catch (error) {
+        loadingDiv.style.display = 'none';
+
+        // Handle specific Firebase error messages
+        if (error.code === 'auth/email-already-in-use') {
+          showError('❌ This email is already registered. Please use another email or login.');
+        } else if (error.code === 'auth/weak-password') {
+          showError('❌ Password is too weak. Please use a stronger password.');
+        } else if (error.code === 'auth/invalid-email') {
+          showError('❌ Invalid email format. Please check your email.');
+        } else if (error.code === 'auth/operation-not-allowed') {
+          showError('❌ Registration is currently disabled. Please try again later.');
+        } else {
+          showError('❌ Registration failed: ' + error.message);
+        }
+
+        console.error('Registration error:', error);
+      }
+
+      function showError(message) {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        loadingDiv.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

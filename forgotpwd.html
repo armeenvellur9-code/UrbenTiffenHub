@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password | Urban Tiffin Hub</title>
+  <link rel="stylesheet" href="forgotpwd.css">
+</head>
+<body>
+
+<a href="welcome.html" onclick="sessionStorage.removeItem('uthLoggedIn');sessionStorage.removeItem('uthCurrentUser');sessionStorage.removeItem('role');localStorage.removeItem('currentCustomerId');localStorage.removeItem('currentCustomerName');localStorage.removeItem('currentChef');localStorage.removeItem('currentChefId');localStorage.removeItem('currentChefName');localStorage.removeItem('currentAdmin');" style="position:fixed;top:16px;right:16px;z-index:1000;background:#1f5a2e;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px;">Logout</a>
+
+<div class="container">
+  <div class="card">
+    <h2>Urban Tiffin Hub</h2>
+    <p class="subtitle">Reset your password</p>
+
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <button onclick="sendResetLink()">Send Reset Link</button>
+
+    <p class="back-login">
+      <a href="login.html">Back to Login</a>
+    </p>
+  </div>
+</div>
+
+<script src="database.js"></script>
+<script src="forgotpwd.js"></script>
+</body>
+</html>

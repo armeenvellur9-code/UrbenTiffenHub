@@ -1,0 +1,22 @@
+body{
+    background-color: #f1f8f4;
+    font-family: Arial, sans-serif;
+}
+.menu-container{
+    background: linear-gradient(135deg, #43a047, #a5d6a7, #e8f5e9);
+    padding: 30px;
+    margin: 40px auto;
+    width: 70%;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+h1{
+    color: green;
+}
+.menu-img{
+    width: 60%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}

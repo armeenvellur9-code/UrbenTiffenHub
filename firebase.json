@@ -1,0 +1,25 @@
+{
+  "functions": {
+    "source": "backend"
+  },
+  "hosting": {
+    "site": "urben-tiffen-hub",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "backend/**",
+      "**/*.md",
+      "**/*.log"
+    ],
+    "cleanUrls": true,
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/welcome.html",
+        "type": 301
+      }
+    ]
+  }
+}

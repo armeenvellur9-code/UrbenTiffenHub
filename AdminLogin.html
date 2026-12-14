@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Urban Tiffin Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo-text {
+            text-align: center;
+            color: #1a4e1e;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .admin-badge {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #1a4e1e;
+            box-shadow: 0 0 8px rgba(26, 78, 30, 0.3);
+        }
+
+        button[type="submit"] {
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(26, 78, 30, 0.95) 0%, #2d7a3e 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(26, 78, 30, 0.4);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #1a4e1e;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-text a {
+            color: #1a4e1e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-text a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: #ff4757;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+            padding: 10px;
+            background-color: #ffe0e0;
+            border-radius: 6px;
+        }
+
+        .success {
+            color: #2ed573;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+            padding: 10px;
+            background-color: #e0ffe0;
+            border-radius: 6px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="logo-text">Urban Tiffin Hub</h1>
+        <p class="tagline">Admin Login</p>
+        <div class="admin-badge">
+            <i class="fas fa-lock"></i> Admin Dashboard
+        </div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email Address *</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">Password *</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="forgot-password">
+                <a href="ForgotPassword.html">Forgot Password?</a>
+            </div>
+
+            <button type="submit">Login to Dashboard</button>
+            <div class="loading" id="loadingMessage">Verifying credentials...</div>
+            <div class="success" id="successMessage">Login successful! Redirecting...</div>
+            <div class="error" id="formError"></div>
+        </form>
+
+        <p class="signup-text">
+            Not registered yet? <a href="AdminRegister.html">Register here</a>
+        </p>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="AdminLogin.js"></script>
+</body>
+</html>

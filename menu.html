@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Menu</title>
+    <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+    <a href="welcome.html" onclick="sessionStorage.removeItem('uthLoggedIn');sessionStorage.removeItem('uthCurrentUser');sessionStorage.removeItem('role');localStorage.removeItem('currentCustomerId');localStorage.removeItem('currentCustomerName');localStorage.removeItem('currentChef');localStorage.removeItem('currentChefId');localStorage.removeItem('currentChefName');localStorage.removeItem('currentAdmin');" style="position:fixed;top:16px;right:16px;z-index:1000;background:#1f5a2e;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:14px;">Logout</a>
+
+    <div class="menu-container">
+        <h1 id="kitchenName"></h1>
+
+        <div class="menu-image-box">
+            <img id="menuImage" src="" alt="Menu Image">
+        </div>
+
+        <button onclick="goBack()">⬅ Back</button>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

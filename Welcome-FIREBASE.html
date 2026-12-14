@@ -1,0 +1,198 @@
+<!-- 
+  Firebase-integrated Welcome/Dashboard Page
+  Shows how to work with user data from Firebase
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Tiffin Hub - Dashboard</title>
+  <link rel="stylesheet" href="welcome.css">
+  <style>
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .user-info {
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .orders-section {
+      margin-top: 30px;
+    }
+
+    .order-card {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+
+    .btn-logout {
+      background: #dc3545;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .btn-logout:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header>
+      <h1>Welcome to Urban Tiffin Hub</h1>
+      <button id="logoutBtn" class="btn-logout">Logout</button>
+    </header>
+
+    <!-- User Info Section -->
+    <div class="user-info">
+      <h2>Your Profile</h2>
+      <div id="userProfile">
+        <p>Loading profile...</p>
+      </div>
+    </div>
+
+    <!-- Orders Section -->
+    <div class="orders-section">
+      <h2>Your Orders</h2>
+      <div id="ordersList">
+        <p>Loading orders...</p>
+      </div>
+    </div>
+
+    <!-- Chefs Browsing (for regular users) -->
+    <div id="chefsSection" style="display: none;">
+      <h2>Available Home Chefs</h2>
+      <div id="chefsList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+        <p>Loading chefs...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script type="module">
+    import {
+      watchAuthState,
+      logoutUser,
+      getUserProfile,
+      watchCollection,
+      queryDocuments
+    } from './firebaseServices.js';
+
+    let currentUser = null;
+    let userProfile = null;
+
+    // Watch authentication state
+    watchAuthState(async (user) => {
+      if (!user) {
+        // User is not logged in, redirect to login
+        window.location.href = 'Login.html';
+        return;
+      }
+
+      currentUser = user;
+
+      // Load user profile
+      try {
+        userProfile = await getUserProfile(user.uid);
+        displayUserProfile(userProfile);
+
+        // Load user's orders
+        watchCollection('orders', displayOrders, [['userId', '==', user.uid]]);
+
+        // If regular user, load available chefs
+        if (userProfile.role === 'user') {
+          document.getElementById('chefsSection').style.display = 'block';
+          loadChefs();
+        }
+      } catch (error) {
+        console.error('Error loading user data:', error);
+      }
+    });
+
+    // Display user profile
+    function displayUserProfile(profile) {
+      const profileDiv = document.getElementById('userProfile');
+      profileDiv.innerHTML = `
+        <p><strong>Name:</strong> ${profile.displayName}</p>
+        <p><strong>Email:</strong> ${profile.email}</p>
+        <p><strong>Phone:</strong> ${profile.phoneNumber}</p>
+        <p><strong>Role:</strong> ${profile.role.toUpperCase()}</p>
+        ${profile.photoURL ? `<img src="${profile.photoURL}" alt="Profile" style="width: 100px; height: 100px; border-radius: 50%;">` : ''}
+      `;
+    }
+
+    // Display orders
+    function displayOrders(orders) {
+      const ordersList = document.getElementById('ordersList');
+
+      if (orders.length === 0) {
+        ordersList.innerHTML = '<p>No orders yet. <a href="homechef.html">Browse home chefs</a> to place an order.</p>';
+        return;
+      }
+
+      ordersList.innerHTML = orders.map(order => `
+        <div class="order-card">
+          <h3>Order #${order.id.substring(0, 8)}</h3>
+          <p><strong>Status:</strong> ${order.status}</p>
+          <p><strong>Total:</strong> ₹${order.totalPrice}</p>
+          <p><strong>Items:</strong> ${order.items.length} item(s)</p>
+          <p><strong>Date:</strong> ${new Date(order.createdAt.seconds * 1000).toLocaleDateString()}</p>
+        </div>
+      `).join('');
+    }
+
+    // Load available chefs
+    async function loadChefs() {
+      try {
+        const chefs = await queryDocuments('users', [
+          ['role', '==', 'homechef']
+        ]);
+
+        const chefsList = document.getElementById('chefsList');
+        chefsList.innerHTML = chefs.map(chef => `
+          <div class="order-card" style="cursor: pointer;" onclick="viewChef('${chef.uid}')">
+            <h3>${chef.displayName}</h3>
+            <p><strong>Rating:</strong> ${chef.rating || 'No rating yet'}</p>
+            <p>${chef.phoneNumber}</p>
+            <button onclick="viewChef('${chef.uid}')" style="width: 100%; padding: 10px; margin-top: 10px;">View Menu</button>
+          </div>
+        `).join('');
+      } catch (error) {
+        console.error('Error loading chefs:', error);
+      }
+    }
+
+    // View chef (for future implementation)
+    window.viewChef = function(chefId) {
+      // You can store the chefId in localStorage and navigate to chef details page
+      localStorage.setItem('selectedChefId', chefId);
+      window.location.href = 'chefdetails.html';
+    };
+
+    // Handle logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await logoutUser();
+        console.log('Logged out successfully');
+        window.location.href = 'Login.html';
+      } catch (error) {
+        alert('Logout failed: ' + error.message);
+      }
+    });
+  </script>
+</body>
+</html>

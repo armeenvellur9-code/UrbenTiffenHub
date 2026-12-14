@@ -1,0 +1,7 @@
+firebase-debug.log
+backend/**
+**/node_modules/**
+**/*.md
+**/*.log
+.git/**
+.vscode/**

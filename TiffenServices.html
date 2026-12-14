@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiffen Services | Urban Tiffin Hub</title>
+    <link rel="stylesheet" href="tiffenservices.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Urban Tiffin Hub</div>
+        <ul class="nav-links">
+            <li><a href="UTH.html">Home Page</a></li>
+            <li><a href="aboutus.html">Provided Services</a></li>
+            <li><a href="TiffenServices.html">Tiffin Services</a></li>
+            <li><a href="subscription.html">Subscription</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a class="profile-icon-link" href="profile.html" aria-label="Open profile page">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+            </a>
+            <a href="welcome.html" class="logout-link">Logout</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Urban Tiffin Hub</p>
+            <h1>Discover Weekly HomeChef Plans</h1>
+            <p>Browse live plans published by HomeChefs and open any card to view the full Monday-Sunday meal table.</p>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="toolbar" aria-label="Chef search toolbar">
+            <input id="searchInput" type="search" placeholder="Search by HomeChef name" autocomplete="off">
+            <p id="resultSummary" class="summary"></p>
+        </section>
+
+        <section>
+            <div id="productContainer" class="product-grid" aria-live="polite"></div>
+            <p id="noResultsMsg" class="empty-state" hidden>No HomeChefs matched your search.</p>
+        </section>
+
+        <section id="invoiceSection" class="invoice-section" hidden aria-live="polite">
+            <div class="invoice-card">
+                <div class="invoice-head">
+                    <div>
+                        <p class="invoice-eyebrow">Payment Bill</p>
+                        <h2>HomeChef Subscription Invoice</h2>
+                    </div>
+                    <button id="downloadInvoiceBtn" type="button" class="download-invoice-btn">Download PDF</button>
+                </div>
+                <div id="invoiceContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="planModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <button id="closeModalBtn" class="close-btn" type="button" aria-label="Close meal plan">&times;</button>
+            <h2 id="modalTitle">Weekly Plan</h2>
+            <p id="modalPrice" class="modal-price"></p>
+            <div class="table-scroll">
+                <table class="planner-table" aria-label="Selected HomeChef Weekly Meal Plan">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Breakfast</th>
+                            <th>Lunch</th>  
+                            <th>Dinner</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalTableBody"></tbody>
+                </table>
+            </div>
+            <section id="festivalSection" class="festival-section" hidden>
+                <h3>Festival Special</h3>
+                <ul id="festivalList" class="festival-list"></ul>
+            </section>
+            <div class="modal-actions">
+                <button id="subscribeNowBtn" type="button" class="subscribe-btn">Subscribe Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryAddressModal" class="address-modal" aria-hidden="true" role="dialog" aria-labelledby="deliveryAddressTitle">
+        <div class="address-modal-card">
+            <button id="closeDeliveryModalBtn" class="address-close-btn" type="button" aria-label="Close delivery address modal">&times;</button>
+            <header class="address-modal-header">
+                <p class="address-kicker">Checkout Details</p>
+                <h2 id="deliveryAddressTitle">Deliver To</h2>
+            </header>
+
+            <div class="address-alert" role="status" aria-live="polite">
+                Ensure your address details are accurate for a smooth delivery experience.
+            </div>
+
+            <form id="deliveryAddressForm" class="address-form" novalidate>
+                <div class="address-grid">
+                    <label class="address-field address-field-wide" for="deliveryHouse">
+                        <span>Flat/House/building name <strong>*</strong></span>
+                        <input id="deliveryHouse" name="house" type="text" required autocomplete="address-line1" placeholder="Flat 12B, Sunrise Apartments">
+                    </label>
+
+                    <label class="address-field address-field-wide" for="deliveryArea">
+                        <span>Area / Sector / Locality <strong>*</strong></span>
+                        <input id="deliveryArea" name="area" type="text" required autocomplete="address-level3" placeholder="Sector 18, HSR Layout">
+                    </label>
+
+                    <label class="address-field" for="deliveryDistrict">
+                        <span>District <strong>*</strong></span>
+                        <input id="deliveryDistrict" name="district" type="text" required autocomplete="address-level2" placeholder="Bengaluru Urban">
+                    </label>
+
+                    <label class="address-field" for="deliveryState">
+                        <span>State <strong>*</strong></span>
+                        <input id="deliveryState" name="state" type="text" required autocomplete="address-level1" placeholder="Karnataka">
+                    </label>
+
+                    <label class="address-field address-field-wide" for="deliveryFullName">
+                        <span>Full Name <strong>*</strong></span>
+                        <input id="deliveryFullName" name="fullName" type="text" required autocomplete="name" placeholder="Your full name">
+                    </label>
+
+                    <label class="address-field" for="deliveryMobile">
+                        <span>10-digit mobile number <strong>*</strong></span>
+                        <input id="deliveryMobile" name="mobile" type="tel" required inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[0-9]{10}" placeholder="9876543210">
+                    </label>
+
+                    <label class="address-field" for="deliveryAlternate">
+                        <span>Alternate phone number <span class="optional-label">Optional</span></span>
+                        <input id="deliveryAlternate" name="alternate" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[0-9]{10}" placeholder="Optional">
+                    </label>
+                </div>
+
+                <section class="address-tags" aria-label="Address tags">
+                    <button id="addressTagHome" class="address-tag-btn active" type="button" data-tag="home" aria-pressed="true">
+                        <span class="tag-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M4 11.5L12 5l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                        </span>
+                        Home
+                    </button>
+                    <button id="addressTagWork" class="address-tag-btn" type="button" data-tag="work" aria-pressed="false">
+                        <span class="tag-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M9 7V6a3 3 0 0 1 6 0v1m-7 0h8a2 2 0 0 1 2 2v8.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5V9a2 2 0 0 1 2-2Zm0 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        Work
+                    </button>
+                </section>
+
+                <button id="add-address-btn" class="add-address-btn" type="submit">Update Address</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="payment-modal" aria-hidden="true" role="dialog" aria-labelledby="paymentDashboardTitle">
+        <div class="payment-modal-card">
+            <button id="closePaymentModalBtn" class="payment-close-btn" type="button" aria-label="Close payment dashboard">&times;</button>
+
+            <header class="payment-header">
+                <div>
+                    <p class="payment-kicker">Secure checkout</p>
+                    <h2 id="paymentDashboardTitle">Complete Payment</h2>
+                    <p id="paymentHeaderSummary" class="payment-header-summary"></p>
+                </div>
+            </header>
+
+            <div class="payment-grid">
+                <aside class="payment-methods-column" aria-label="Payment methods">
+                    <h3>Payment Methods</h3>
+
+                    <div class="payment-method-list">
+                        <button type="button" class="payment-method-btn active" data-payment-method="netbanking" aria-pressed="true">
+                            <span class="payment-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            </span>
+                            NetBanking
+                        </button>
+
+                        <button type="button" class="payment-method-btn disabled" data-payment-method="cod" aria-disabled="true" aria-pressed="false" disabled>
+                            <span class="payment-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M4 9h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 9V7a5 5 0 0 1 10 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 14h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            </span>
+                            Cash on Delivery
+                            <span class="method-info" title="Currently Unavailable">i</span>
+                        </button>
+
+                        <button type="button" class="payment-method-btn disabled" data-payment-method="gift" aria-disabled="true" aria-pressed="false" disabled>
+                            <span class="payment-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M3 10h18v4H3v-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M12 10v11M8 10c0-2 1.2-4 4-4s4 2 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 6.5c0 1.1.9 2 2 2H12V5.5A2.5 2.5 0 0 0 9.5 3h-.2C8 3 7 4 7 5.3V6.5ZM17 6.5c0 1.1-.9 2-2 2H12V5.5A2.5 2.5 0 0 1 14.5 3h.2C16 3 17 4 17 5.3V6.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                            </span>
+                            Gift Card
+                            <span class="method-info" title="Currently Unavailable">i</span>
+                        </button>
+
+                        <button type="button" class="payment-method-btn disabled" data-payment-method="upi" aria-disabled="true" aria-pressed="false" disabled>
+                            <span class="payment-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11 8l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+                            </span>
+                            UPI
+                            <span class="method-info" title="UPI is temporarily unavailable">i</span>
+                        </button>
+
+                        <button type="button" class="payment-method-btn disabled" data-payment-method="emi" aria-disabled="true" aria-pressed="false" disabled>
+                            <span class="payment-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none"><path d="M5 19V8m7 11V5m7 14v-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 19.5h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            </span>
+                            EMI
+                            <span class="method-info" title="EMI plans are temporarily unavailable">i</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <section class="payment-center-column" aria-live="polite">
+                    <div id="paymentMethodPanel" class="payment-method-panel"></div>
+                    <button id="paymentActionBtn" type="button" class="payment-cta payment-cta-yellow">Complete Payment</button>
+                </section>
+
+                <aside class="payment-summary-column" aria-label="Price summary">
+                    <div class="payment-summary-card">
+                        <div class="payment-summary-head">
+                            <h3>Price Summary</h3>
+                            <p>Breakdown of your subscription total</p>
+                        </div>
+
+                        <div class="payment-summary-row">
+                            <span>MRP (incl. of all taxes)</span>
+                            <strong id="paymentMrpValue">Rs. 0.00</strong>
+                        </div>
+
+                        <div class="payment-summary-row subtle">
+                            <span>GST (included in MRP)</span>
+                            <span id="paymentGstIncludedValue">Rs. 0.00</span>
+                        </div>
+
+                        <details class="payment-summary-details" open>
+                            <summary>Fees</summary>
+                            <div class="payment-summary-breakdown">
+                                <div class="payment-summary-row subtle">
+                                    <span>Handling Fee</span>
+                                    <span id="paymentHandlingValue">Rs. 0.00</span>
+                                </div>
+                                <div class="payment-summary-row subtle">
+                                    <span>Platform Fee</span>
+                                    <span id="paymentPlatformValue">Rs. 0.00</span>
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="payment-summary-details" open>
+                            <summary>Discounts</summary>
+                            <div class="payment-summary-breakdown">
+                                <div class="payment-summary-row subtle">
+                                    <span>MRP Discount</span>
+                                    <span id="paymentDiscountValue">-Rs. 0.00</span>
+                                </div>
+                            </div>
+                        </details>
+
+                        <div class="payment-summary-row total-row">
+                            <span>Total Amount</span>
+                            <strong id="paymentTotalValue">Rs. 0.00</strong>
+                        </div>
+
+                        <div class="payment-cashback-banner">
+                            <strong>Cashback</strong>
+                            <p id="paymentCashbackText">Cashback offer: Get up to Rs. 50 cashback on prepaid orders.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Urban Tiffin Hub</h3>
+                <p>Connecting HomeChefs with customers for fresh, homemade meals delivered right to your door.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="welcome.html">Home</a></li>
+                    <li><a href="TiffenServices.html">Services</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>For HomeChefs</h4>
+                <ul class="footer-links">
+                    <li><a href="HomeChefLogin.html">Login</a></li>
+                    <li><a href="HomeChefRegister.html">Register</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: <a href="mailto:info@urbantiffinhub.com">info@urbantiffinhub.com</a></p>
+                <p>Phone: <a href="tel:+919876543210">+91 9876 543 210</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Urban Tiffin Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="imageStorage.js"></script>
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="tiffenservices.js"></script>
+</body>
+</html>

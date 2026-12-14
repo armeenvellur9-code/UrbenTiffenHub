@@ -1,0 +1,186 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | Urban Tiffin Hub</title>
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="UTH.html">Urban Tiffin Hub</a>
+        <button class="back-link" type="button" aria-label="Go back" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='hotels.html'; }">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Back</span>
+        </button>
+    </header>
+
+    <main class="dashboard single-page-layout">
+        <section class="content">
+            <div id="messageBar" class="message" role="status" aria-live="polite"></div>
+
+            <section id="profileSection" class="panel active">
+                <div class="panel-head">
+                    <h1>Basic Profile Information</h1>
+                    <p>Keep your details updated for a smooth ordering experience.</p>
+                </div>
+
+                <div id="currentUserSummary" class="card user-summary-card"></div>
+
+                <div class="card profile-card">
+                    <div class="avatar-wrap">
+                        <img id="profilePreview" class="avatar" src="images/customer.jpeg" alt="Profile photo">
+                        <label class="upload-btn" for="profilePhotoInput">Upload Photo</label>
+                        <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+                    </div>
+
+                    <form id="profileForm" class="form-grid" novalidate>
+                        <label>
+                            <span>Full Name *</span>
+                            <input id="fullName" type="text" required>
+                        </label>
+                        <label>
+                            <span>Email *</span>
+                            <input id="email" type="email" required>
+                        </label>
+                        <label>
+                            <span>Phone Number *</span>
+                            <input id="phone" type="tel" required maxlength="10" pattern="[0-9]{10}">
+                        </label>
+                        <button class="primary" type="submit">Save Profile</button>
+                    </form>
+                </div>
+
+                <div class="card change-password-card">
+                    <div class="row-between">
+                        <h3>Security</h3>
+                        <div class="profile-actions">
+                            <button id="openAddressSectionBtn" class="secondary" type="button">Add Address</button>
+                            <button id="openPasswordModalBtn" class="ghost" type="button">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="addressSection" class="panel collapsed">
+                <div class="panel-head row-between">
+                    <div>
+                        <h1>Address Management</h1>
+                        <p>Manage multiple delivery addresses and choose a default one.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Add / Edit Address</h3>
+                    <form id="addressForm" class="form-grid" novalidate>
+                        <input id="addressId" type="hidden">
+                        <label>
+                            <span>House Number *</span>
+                            <input id="house" type="text" required>
+                        </label>
+                        <label>
+                            <span>Street *</span>
+                            <input id="street" type="text" required>
+                        </label>
+                        <label>
+                            <span>City *</span>
+                            <input id="city" type="text" required>
+                        </label>
+                        <label>
+                            <span>State *</span>
+                            <input id="state" type="text" required>
+                        </label>
+                        <label>
+                            <span>Pincode *</span>
+                            <input id="pincode" type="text" required maxlength="6" pattern="[0-9]{6}">
+                        </label>
+                        <label class="checkbox-row">
+                            <input id="isDefault" type="checkbox">
+                            <span>Set as default delivery address</span>
+                        </label>
+                        <button class="primary" type="submit">Save Address</button>
+                    </form>
+                </div>
+
+                <div id="addressList" class="address-grid"></div>
+            </section>
+
+            <section id="planSection" class="panel active">
+                <div class="panel-head">
+                    <h1>Tiffin Plan Details</h1>
+                    <p>Track your subscription and update plan status anytime.</p>
+                </div>
+
+                <div id="planCard" class="card plan-card"></div>
+            </section>
+        </section>
+    </main>
+
+    <div id="passwordModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="passwordModalTitle">
+        <div class="modal-card">
+            <button id="closePasswordModalBtn" class="modal-close" type="button" aria-label="Close">X</button>
+            <h2 id="passwordModalTitle">Change Password</h2>
+            <form id="passwordForm" class="form-grid" novalidate>
+                <label>
+                    <span>Current Password *</span>
+                    <input id="currentPassword" type="password" required>
+                </label>
+                <label>
+                    <span>New Password *</span>
+                    <input id="newPassword" type="password" minlength="6" required>
+                </label>
+                <label>
+                    <span>Confirm New Password *</span>
+                    <input id="confirmPassword" type="password" minlength="6" required>
+                </label>
+                <button class="primary" type="submit">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="planModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="planModalTitle">
+        <div class="modal-card">
+            <button id="closePlanModalBtn" class="modal-close" type="button" aria-label="Close">X</button>
+            <h2 id="planModalTitle">Upgrade Plan</h2>
+            <form id="planForm" class="form-grid" novalidate>
+                <label>
+                    <span>Plan Type *</span>
+                    <select id="planType" required>
+                        <option value="Daily">Daily</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Meal Type *</span>
+                    <select id="mealType" required>
+                        <option value="Veg">Veg</option>
+                        <option value="Non-Veg">Non-Veg</option>
+                        <option value="Jain">Jain</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Start Date *</span>
+                    <input id="startDate" type="date" required>
+                </label>
+                <label>
+                    <span>End Date *</span>
+                    <input id="endDate" type="date" required>
+                </label>
+                <button class="primary" type="submit">Save Plan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="loader" class="loader hidden" aria-live="assertive" aria-label="Loading">
+        <div class="spinner"></div>
+        <p>Saving your changes...</p>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<title>Urban Tiffin Hub</title>  
+<link rel="stylesheet" href="welcome.css">  
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">  
+</head>  
+
+<body>  
+<h1 class="welcome-title">Welcome to Urban Tiffin Hub</h1>  
+<p class="tagline">  
+<span class="black">100%</span><br>  
+<span class="green">Homemade</span><br>  
+<span class="black">Food is</span><br>  
+<span class="waiting">Waiting for you</span>  
+</p>  
+
+<button class="order-now-btn" onclick="scrollToCustomer()">Order Now</button>
+
+<div class="register-options">  
+
+<!-- Admin -->  
+<div class="register-card">  
+<div class="admin-image">   
+<img src="images/admin.jpeg">  
+</div>  
+<button onclick="registerAdmin()">Admin</button>  
+</div>  
+
+<!-- Homechef -->  
+<div class="register-card">  
+<div class="homechef-image">  
+<img src="images/homechef1.jpeg">  
+</div>  
+<button onclick="registerHomechef()">Register as Homechef</button>  
+
+<div class="homechef-info">  
+<h1>Earn and grow with us as a Homechef</h1>  
+<p>It's time to earn from cooking that you have been doing your whole life. Also by delivering a share of your food, you will make a healthy & happy society around you.</p>  
+</div>  
+</div>  
+
+<!-- Customer -->  
+<div class="register-card" id="customer-section">  
+<div class="customer-image">  
+<img src="images/customer.jpeg">  
+</div>  
+<button onclick="registerCustomer()">Sign In as Customer</button>  
+
+<div class="customer-info">  
+<h1>Order your choice of homemade food right away</h1>  
+<p>You can get the best homemade food within no time. You can place online food orders on to go. Also you can place advance orders of food items.</p>  
+</div>  
+</div>  
+
+</div>  
+
+<!-- Admin Login Modal -->
+<div id="adminLoginModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAdminLoginModal()">&times;</span>
+        <h2>Admin Login</h2>
+        <form id="adminQuickLoginForm" onsubmit="handleAdminQuickLogin(event)">
+            <div class="form-group">
+                <label for="quickUsername">Username</label>
+                <input type="text" id="quickUsername" placeholder="Enter username" required>
+                <div class="error" id="usernameError"></div>
+            </div>
+            <div class="form-group">
+                <label for="quickPassword">Password</label>
+                <input type="password" id="quickPassword" placeholder="Enter password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+            <button type="submit">Login</button>
+            <div class="error" id="formError"></div>
+            <div class="success" id="successMessage"></div>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">  
+<div class="footer-container">  
+<div class="footer-brand">  
+<h2>Urban Tiffin Hub</h2>  
+<p>We at Urban Tiffin Hub bring in technology and solutions for building a healthy society by delivering the best homemade food from nearby home chefs.</p>  
+</div>  
+
+<div class="footer-links">  
+<h3>Company</h3>  
+<ul>  
+<li>About us</li>  
+<li>Why us</li>  
+<li>Join Us</li>  
+<li>Careers</li>  
+<li>Contact Us</li>  
+</ul>  
+</div>  
+
+<div class="footer-links">  
+<h3>Information</h3>  
+<ul>  
+<li>Privacy Policy</li>  
+<li>Terms & Conditions</li>  
+<li>Cancellation & Refunds</li>  
+<li>Blogs</li>  
+</ul>  
+</div>  
+
+<div class="footer-contact">  
+<h3>Contact us</h3>  
+<p>☎ +91-9665 888 488</p>  
+<p>✉ help@urbantifffinhub.com</p>  
+</div>  
+</div>  
+</footer>  
+
+<script src="welcome.js"></script>  
+</body>  
+</html>
